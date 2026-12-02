@@ -2,7 +2,7 @@
 
 I've been pretty obsessed with William Blake's poetry for a while, but it was after reading Prophet Song by Paul Lynch* that I also became obsessed with the meter of poetry, not to say alliteration, assonance, and rhythm. I wanted to make a tool that would help me understand at least the meter, and I thought it would be fun to use Blake's Songs of Innocence and of Experience as a test case.
 
-So, this is an interactive guide to hearing poetic meter, using William Blake's Songs of Innocence and of Experience.
+So, this is an interactive guide to hearing poetic meter, using William Blake's Songs of Innocence and of Experience. Not everything in it is from the Songs tho, there is also "To Spring", from Blake's Poetical Sketches, and, for contrast, two poems that aren't by Blake at all, Longfellow's Evangeline (for the hexameter) and Whitman's Leaves of Grass (for free verse).
 
 The site is static and built for GitHub Pages. It needs only index.html, style.css, app.js and the images/ folder, so you can also run it locally by opening index.html in a browser.
 
