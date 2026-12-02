@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs of Meter</title>
+<meta name="description" content="Aprenda a ouvir a batida: um guia interativo da métrica poética através de Songs of Innocence and of Experience, de William Blake.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../">
+
+<div id="bg" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header class="topnav">
+  <a class="brand" href="#top">Songs of Meter</a>
+  <nav>
+    <a href="#feet">Pés</a>
+    <a href="#measures">Medidas</a>
+    <a href="#rules">Leitura</a>
+    <a href="#exercises">Poemas</a>
+    <a href="#feeling">Emoção</a>
+    <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
+  </nav>
+</header>
+
+<div class="toolbar" role="group" aria-label="Opções de exibição">
+  <span class="tb-title">Mostrar:</span>
+  <label><input type="checkbox" data-toggle="show-feet"> Pés</label>
+  <label><input type="checkbox" data-toggle="show-marks"> Batidas</label>
+  <label><input type="checkbox" data-toggle="show-names"> Nomes dos pés</label>
+  <label><input type="checkbox" data-toggle="show-verse"> Nome do verso</label>
+  <span class="tb-hint">Passe o mouse ou toque em qualquer sílaba.</span>
+</div>
+
+<main>
+
+<section class="hero" id="top" data-bg="title">
+  <div class="panel hero-panel">
+    <p class="kicker">Um guia interativo da métrica poética</p>
+    <h1>Songs of Meter</h1>
+    <p class="lead">Aprenda a ouvir a batida, com <em>Songs of Innocence and of Experience</em>, de William Blake.</p>
+    <p>Os poemas de Blake são curtos e muito ritmados, então ajudam a aprender escansão. Passe o mouse sobre uma palavra para ver onde ela cai no verso e aperte <b>Ouvir</b> para escutar a batida.</p>
+    <a class="btn" href="#feet">Começar</a>
+  </div>
+</section>
+
+<section id="feet" data-bg="front">
+  <div class="panel">
+    <h2>1. O pé</h2>
+    <p>Um <b>pé</b> é um pequeno grupo de sílabas construído em volta de uma batida forte. Na notação abaixo, <span class="s-demo">DUM</span> é a sílaba forte e <span class="w-demo">da</span> é uma sílaba fraca. A barra <span class="bar-demo">|</span> só marca onde um pé termina. Não faça pausa ali ao ler em voz alta; a barra é uma anotação para os olhos.</p>
+    <div class="feet-cards" id="feetCards"></div>
+    <p class="small">Aperte um cartão para ouvi-lo repetido quatro vezes.</p>
+  </div>
+</section>
+
+<section id="measures" data-bg="green">
+  <div class="panel">
+    <h2>2. A medida</h2>
+    <p>A <b>medida</b> de um verso é o número de pés que ele tem. Conte as batidas fortes para descobri-la.</p>
+    <ul class="measure-list">
+      <li><b>Dímetro</b> <span>2 pés</span></li>
+      <li><b>Trímetro</b> <span>3 pés</span></li>
+      <li><b>Tetrâmetro</b> <span>4 pés</span></li>
+      <li><b>Pentâmetro</b> <span>5 pés</span></li>
+      <li><b>Hexâmetro</b> <span>6 pés</span></li>
+    </ul>
+    <h3>O nome completo de um verso</h3>
+    <p>O nome completo junta o <b>tipo de pé</b> ao <b>número de pés</b>: <i>iâmbico</i> + <i>pentâmetro</i> = <i>pentâmetro iâmbico</i>. Monte um você mesmo:</p>
+    <div class="builder" id="builder">
+      <label>Pé
+        <select id="bFoot"></select>
+      </label>
+      <label>Pés por verso
+        <select id="bCount"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="bCat"> Cataléctico</label>
+      <div class="b-out">
+        <div class="b-name" id="bName"></div>
+        <div class="b-pattern" id="bPattern"></div>
+        <div class="b-info" id="bInfo"></div>
+      </div>
+    </div>
+    <h3>Catalexia</h3>
+    <p>Um verso é <b>cataléctico</b> quando o último pé está incompleto. A última sílaba fraca simplesmente não existe, e o verso para numa batida forte. Por isso <i>Tyger Tyger, burning bright</i> tem sete sílabas, e não oito.</p>
+  </div>
+</section>
+
+<section id="rules" data-bg="sweeper">
+  <div class="panel">
+    <h2>3. Como ler um verso</h2>
+    <ol class="rules">
+      <li><h4>Conte sons, não letras</h4><p>&ldquo;Isle&rdquo;, &ldquo;night&rdquo;, &ldquo;eyes&rdquo;, &ldquo;our&rdquo; e &ldquo;thine&rdquo; têm uma sílaba cada. O <i>e</i> final costuma ser mudo.</p></li>
+      <li><h4>Um pé pode cortar uma palavra</h4><p>Em <i>AN | gel</i> a barra cai dentro da palavra. Leia direto, sem parar: a barra é só uma anotação.</p></li>
+      <li><h4>Uma sílaba forte por pé</h4><p>Num verso iâmbico, a barra vem logo depois da sílaba forte: <i>da-DUM | da-DUM</i>.</p></li>
+      <li><h4>Palavras de conteúdo tendem a ser fortes</h4><p>Substantivos, verbos e adjetivos costumam receber a batida. Palavras de função, como <i>the</i>, <i>of</i>, <i>our</i> e <i>thine</i>, tendem a ficar fracas.</p></li>
+      <li><h4>O dicionário resolve as palavras longas</h4><p>Em palavras com duas ou mais sílabas a tônica é fixa, e o dicionário a marca com <b>ˈ</b> antes da sílaba forte: <i>ˈan·gel</i>, <i>ˈwest·ern</i>. Nas palavras de uma sílaba, quem decide é a frase.</p></li>
+      <li><h4>Ritmo e emoção andam juntos</h4><p>O mesmo pulso trocaico assusta em <i>The Tyger</i> e acalma em <i>The Lamb</i>. A diferença está nas palavras e nos sons, como mostra a última seção.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="exercises" class="exercise-head" data-bg="spring">
+  <div class="panel">
+    <h2>4. Os poemas</h2>
+    <p>Todos os versos abaixo já vêm escandidos. Leia, aperte <b>Ouvir</b> e, quando se sentir pronto, aperte <b>Testar</b>. A resposta some, e você toca nas sílabas fortes, escolhe o pé e a medida e confere.</p>
+    <p class="small">Ordem: hexâmetro, pentâmetro, tetrâmetro, trímetro, dímetro. Depois, verso livre.</p>
+  </div>
+</section>
+
+<div id="poems"></div>
+
+<section id="feeling" data-bg="lamb">
+  <div class="panel">
+    <h2>5. Ritmo e emoção</h2>
+    <p>Ponha <i>The Tyger</i> ao lado de <i>The Lamb</i>. Os dois são trocaicos: <b>DUM-da</b> de novo e de novo. Mesmo assim, um verso soa como ameaça e o outro como cantiga de ninar.</p>
+    <div class="compare" id="compare"></div>
+    <p>A batida é idêntica, então a diferença vem do que cai sobre ela. O Tyger põe palavras duras e curtas nas batidas fortes (<i>TY</i>, <i>BURN</i>, <i>BRIGHT</i>, <i>HAND</i>), enquanto o Lamb se apoia em sons suaves (<i>LIT</i>, <i>LAMB</i>, <i>MADE</i>). A métrica dá o pulso, e as palavras decidem se ele soa como ameaça ou como cantiga.</p>
+  </div>
+</section>
+
+<section id="credits" data-bg="title">
+  <div class="panel small-panel">
+    <h2>Créditos</h2>
+    <p><b>Imagens.</b> Gravuras de William Blake, <i>Songs of Innocence and of Experience</i>, cópia Z (1826), Biblioteca do Congresso dos EUA, digitalizadas pelo <a href="https://www.blakearchive.org/" target="_blank" rel="noopener">William Blake Archive</a> e publicadas no <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Domínio público.</p>
+    <p><b>Textos.</b> William Blake (1757 a 1827), Henry Wadsworth Longfellow (<i>Evangeline</i>) e Walt Whitman (<i>Leaves of Grass</i>). Todos em domínio público. As explicações são originais.</p>
+    <p><b>Para ler mais.</b> <a href="https://www.webexhibits.org/poetry/home_reading.html" target="_blank" rel="noopener">Reading Poetry</a>, parte de <i>Poetry through the Ages</i>, no WebExhibits (em inglês).</p>
+  </div>
+</section>
+
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<script src="../app.js"></script>
+</body>
+</html>

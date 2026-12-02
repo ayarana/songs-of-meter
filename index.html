@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs of Meter</title>
+<meta name="description" content="Learn to hear the beat: an interactive guide to poetic meter through William Blake's Songs of Innocence and of Experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bg" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header class="topnav">
+  <a class="brand" href="#top">Songs of Meter</a>
+  <nav>
+    <a href="#feet">Feet</a>
+    <a href="#measures">Measures</a>
+    <a href="#rules">Reading</a>
+    <a href="#exercises">Poems</a>
+    <a href="#feeling">Feeling</a>
+    <a class="lang" href="pt/index.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav>
+</header>
+
+<div class="toolbar" role="group" aria-label="Display options">
+  <span class="tb-title">Show:</span>
+  <label><input type="checkbox" data-toggle="show-feet"> Feet</label>
+  <label><input type="checkbox" data-toggle="show-marks"> Beats</label>
+  <label><input type="checkbox" data-toggle="show-names"> Foot names</label>
+  <label><input type="checkbox" data-toggle="show-verse"> Verse name</label>
+  <span class="tb-hint">Hover or tap any syllable.</span>
+</div>
+
+<main>
+
+<section class="hero" id="top" data-bg="title">
+  <div class="panel hero-panel">
+    <p class="kicker">An interactive guide to poetic meter</p>
+    <h1>Songs of Meter</h1>
+    <p class="lead">Learn to hear the beat, through William Blake's <em>Songs of Innocence and of Experience</em>.</p>
+    <p>Blake's poems are short and strongly rhythmic, so they are a good place to learn scansion. Hover over a word to see where it falls in the line, and press <b>Listen</b> to hear the beat.</p>
+    <a class="btn" href="#feet">Begin</a>
+  </div>
+</section>
+
+<section id="feet" data-bg="front">
+  <div class="panel">
+    <h2>1. The foot</h2>
+    <p>A <b>foot</b> is a small group of syllables built around one strong beat. In the notation below, <span class="s-demo">DUM</span> is the strong syllable and <span class="w-demo">da</span> is a weak one. A bar <span class="bar-demo">|</span> only marks where one foot ends. Don't pause there when you read aloud; the bar is a note for your eyes.</p>
+    <div class="feet-cards" id="feetCards"></div>
+    <p class="small">Press a card to hear it repeated four times.</p>
+  </div>
+</section>
+
+<section id="measures" data-bg="green">
+  <div class="panel">
+    <h2>2. The measure</h2>
+    <p>The <b>measure</b> of a line is the number of feet it holds. Count the strong beats to find it.</p>
+    <ul class="measure-list">
+      <li><b>Dimeter</b> <span>2 feet</span></li>
+      <li><b>Trimeter</b> <span>3 feet</span></li>
+      <li><b>Tetrameter</b> <span>4 feet</span></li>
+      <li><b>Pentameter</b> <span>5 feet</span></li>
+      <li><b>Hexameter</b> <span>6 feet</span></li>
+    </ul>
+    <h3>The full name of a line</h3>
+    <p>The full name joins the <b>kind of foot</b> with the <b>number of feet</b>: <i>iambic</i> + <i>pentameter</i> = <i>iambic pentameter</i>. Build one yourself:</p>
+    <div class="builder" id="builder">
+      <label>Foot
+        <select id="bFoot"></select>
+      </label>
+      <label>Feet per line
+        <select id="bCount"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="bCat"> Catalectic</label>
+      <div class="b-out">
+        <div class="b-name" id="bName"></div>
+        <div class="b-pattern" id="bPattern"></div>
+        <div class="b-info" id="bInfo"></div>
+      </div>
+    </div>
+    <h3>Catalexis</h3>
+    <p>A line is <b>catalectic</b> when its last foot is incomplete. The final weak syllable is simply missing, so the line stops on a strong beat. So <i>Tyger Tyger, burning bright</i> has seven syllables, not eight.</p>
+  </div>
+</section>
+
+<section id="rules" data-bg="sweeper">
+  <div class="panel">
+    <h2>3. How to read a line</h2>
+    <ol class="rules">
+      <li><h4>Count sounds, not letters</h4><p>&ldquo;Isle&rdquo;, &ldquo;night&rdquo;, &ldquo;eyes&rdquo;, &ldquo;our&rdquo; and &ldquo;thine&rdquo; are each one syllable. A final <i>e</i> is usually silent.</p></li>
+      <li><h4>A foot can cut a word</h4><p>In <i>AN | gel</i> the bar falls inside the word. Read straight through it, since the bar is only a note.</p></li>
+      <li><h4>One strong syllable per foot</h4><p>In an iambic line the bar comes right after the strong syllable: <i>da-DUM | da-DUM</i>.</p></li>
+      <li><h4>Content words lean strong</h4><p>Nouns, verbs and adjectives tend to take the beat. Function words such as <i>the</i>, <i>of</i>, <i>our</i> and <i>thine</i> tend to stay weak.</p></li>
+      <li><h4>Dictionaries settle long words</h4><p>In a word of two or more syllables the stress is fixed, and the dictionary marks it with <b>ˈ</b> before the strong syllable: <i>ˈan·gel</i>, <i>ˈwest·ern</i>. In one-syllable words the phrase decides.</p></li>
+      <li><h4>Rhythm and feeling go together</h4><p>The same trochaic pulse frightens in <i>The Tyger</i> and soothes in <i>The Lamb</i>. The words and their sounds make the difference, as the last section shows.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="exercises" class="exercise-head" data-bg="spring">
+  <div class="panel">
+    <h2>4. The poems</h2>
+    <p>Every line below comes already scanned. Read it, press <b>Listen</b>, and when you feel ready, press <b>Try it</b>. The answer disappears, and you tap the strong syllables, name the foot and the measure, and check yourself.</p>
+    <p class="small">Order: hexameter, pentameter, tetrameter, trimeter, dimeter. Then free verse.</p>
+  </div>
+</section>
+
+<div id="poems"></div>
+
+<section id="feeling" data-bg="lamb">
+  <div class="panel">
+    <h2>5. Rhythm and feeling</h2>
+    <p>Set <i>The Tyger</i> beside <i>The Lamb</i>. Both are trochaic: <b>DUM-da</b> again and again. Yet one line feels like a threat and the other like a lullaby.</p>
+    <div class="compare" id="compare"></div>
+    <p>The beat is identical, so the difference comes from what lands on it. The Tyger puts hard, short words on its strong beats (<i>TY</i>, <i>BURN</i>, <i>BRIGHT</i>, <i>HAND</i>), while The Lamb rests on soft ones (<i>LIT</i>, <i>LAMB</i>, <i>MADE</i>). The meter supplies the pulse, and the words decide whether it sounds like a threat or a lullaby.</p>
+  </div>
+</section>
+
+<section id="credits" data-bg="title">
+  <div class="panel small-panel">
+    <h2>Credits</h2>
+    <p><b>Images.</b> Plates from William Blake, <i>Songs of Innocence and of Experience</i>, copy Z (1826), Library of Congress, as digitised by the <a href="https://www.blakearchive.org/" target="_blank" rel="noopener">William Blake Archive</a> and published on <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Public domain.</p>
+    <p><b>Texts.</b> William Blake (1757 to 1827), Henry Wadsworth Longfellow (<i>Evangeline</i>) and Walt Whitman (<i>Leaves of Grass</i>). All in the public domain. Explanations are original.</p>
+    <p><b>Further reading.</b> <a href="https://www.webexhibits.org/poetry/home_reading.html" target="_blank" rel="noopener">Reading Poetry</a>, part of <i>Poetry through the Ages</i> on WebExhibits.</p>
+  </div>
+</section>
+
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
