@@ -73,7 +73,8 @@ const POEMS = [
     ] }
 ];
 
-const LANG = document.documentElement.lang.toLowerCase().startsWith("pt") ? "pt" : "en";
+const _l = document.documentElement.lang.toLowerCase();
+const LANG = _l.startsWith("pt") ? "pt" : _l.startsWith("es") ? "es" : "en";
 const BASE = document.body.dataset.base || "";
 
 const TEXT = {
@@ -113,6 +114,25 @@ const TEXT = {
     hearIn: "Ouça em",
     bInfo: (n, foot, cat, syl) => `${n} ${foot.toLowerCase()}${n > 1 ? "s" : ""}${cat ? ", o último reduzido à sílaba forte" : ""} = ${syl} sílabas.`,
     bNoCat: " (A catalexia corta o fim fraco do último pé, então só vale para pés descendentes: DUM-da e DUM-da-da.)",
+    nameOf: (adj, count, cat) => count + " " + adj + (cat ? " cataléctico" : "")
+  },
+  es: {
+    cut: "cortado", listen: "Escuchar", tryit: "Probar", showAnswer: "Ver respuesta",
+    syllables: "sílabas", feetWord: "pies", lastIncomplete: " (el último incompleto)", mainBeats: "pulsos principales",
+    freeTitle: "Verso libre", freeTip: "Sin pie regular y sin cuenta fija. Las sílabas marcadas son los pulsos principales.",
+    mainBeat: "Pulso principal", weakSyl: "Sílaba débil", leansOn: "Una sílaba en la que la voz se apoya.", carried: "Llevada entre los pulsos.",
+    noFoot: "Verso libre: no hay pie que nombrar.", catalectic: "cataléctico", missingWeak: "DUM (falta la sílaba débil)",
+    footLine: (fi, ft, pos, len, strong) => `Pie ${fi} de ${ft}, sílaba ${pos} de ${len}: <i>${strong ? "fuerte" : "débil"}</i>`,
+    lineWord: "Verso", mixed: "Mixto (yambo + anapesto)", choose: "elige…",
+    qTap: "1. Toca las sílabas que creas que son <b>fuertes</b>.", qFoot: "2. Pie:", qMeasure: "3. Medida:", check: "Comprobar", reveal: "Revelar",
+    qStressOk: n => `Acentos: encontraste las ${n} sílabas fuertes.`,
+    qStressNo: (g, n, b) => `Acentos: ${g} de ${n} encontradas, ${b} erróneas. En naranja están las sílabas que faltaron.`,
+    qFootNone: "Pie: no elegido.", qFootNo: "Pie: todavía no. Mira dónde está la sílaba fuerte en cada grupo.",
+    qMeasNone: "Medida: no elegida.", qMeasNo: "Medida: cuenta los pulsos fuertes; ese es el número de pies.",
+    footWord: "Pie", measureWord: "Medida", fullName: "Nombre completo", mixedWord: "mixto",
+    hearIn: "Escúchalo en",
+    bInfo: (n, foot, cat, syl) => `${n} ${foot.toLowerCase()}${n > 1 ? "s" : ""}${cat ? ", el último reducido a su sílaba fuerte" : ""} = ${syl} sílabas.`,
+    bNoCat: " (La catalexis corta el final débil del último pie, así que solo vale para pies descendentes: DUM-da y DUM-da-da.)",
     nameOf: (adj, count, cat) => count + " " + adj + (cat ? " cataléctico" : "")
   }
 };
@@ -155,11 +175,53 @@ const PT_POEMS = {
     names: ["verso livre"],
     notes: ["Cerca de cinco batidas principais, sem padrão que se repita: os intervalos entre elas são desiguais e nenhum nome de pé serve. Leitores diferentes podem marcar as batidas um pouco diferente."] }
 };
-if (LANG === "pt") {
-  Object.entries(PT_FEET).forEach(([k, v]) => Object.assign(FEET[k], v));
-  Object.assign(COUNTS, PT_COUNTS);
+const ES_FEET = {
+  iamb: { name: "Yambo", adj: "yámbico", desc: "Débil, luego fuerte. Ascendente." },
+  trochee: { name: "Troqueo", adj: "trocaico", desc: "Fuerte, luego débil. Descendente." },
+  anapaest: { name: "Anapesto", adj: "anapéstico", desc: "Dos débiles, luego fuerte. Galope." },
+  dactyl: { name: "Dáctilo", adj: "dactílico", desc: "Fuerte, luego dos débiles. Caída." },
+  spondee: { name: "Espondeo", adj: "espondaico", desc: "Dos fuertes. Pesado." }
+};
+const ES_COUNTS = { 2: "dímetro", 3: "trímetro", 4: "tetrámetro", 5: "pentámetro", 6: "hexámetro" };
+const ES_POEMS = {
+  hex: { title: "Hexámetro",
+    intro: "Seis pies. Este no es de Blake. Está aquí porque el inglés rara vez estira tanto un verso: cinco dáctilos avanzan rodando y un troqueo lo cierra.",
+    names: ["hexámetro dactílico"],
+    notes: ["Cinco dáctilos (DUM-da-da) y un troqueo final (DUM-da). Mira cómo las barras cortan <i>primeval</i> y <i>murmuring</i>."] },
+  pent: { title: "To Spring",
+    intro: "Cinco pies, diez sílabas. El pentámetro yámbico es el verso más familiar del inglés: da-DUM, cinco veces.",
+    names: ["pentámetro yámbico", "pentámetro yámbico"],
+    notes: ["La palabra <i>dewy</i> queda cortada por una barra: <i>DEW | y</i>. La sílaba fuerte de cada pie va al final.",
+            "<i>Thine</i>, <i>eyes</i>, <i>our</i> e <i>isle</i> tienen una sílaba cada una. Cuenta sonidos, no letras."] },
+  tet: { title: "The Tyger",
+    intro: "Cuatro pies, pero solo siete sílabas, porque el último pie perdió la sílaba débil. Eso es catalexis.",
+    names: ["tetrámetro trocaico cataléctico", "tetrámetro trocaico cataléctico", "tetrámetro trocaico cataléctico"],
+    notes: ["Tres troqueos completos y un cuarto que es solo DUM.",
+            "Hasta palabras pequeñas como <i>in</i> y <i>of</i> pueden recibir el pulso cuando el patrón lo pide.",
+            "El verso termina en una sílaba fuerte, lo que le da un final de martillazo."] },
+  tri: { title: "The Lamb",
+    intro: "Tres pies, seis sílabas y nada que falte. Los troqueos están completos, así que el verso termina suave, en una sílaba débil.",
+    names: ["trímetro trocaico"],
+    notes: ["Compáralo con <i>Tyger Tyger</i>: el mismo pie DUM-da, pero aquí el último pie está entero (sin catalexis)."] },
+  dim: { title: "The Sick Rose",
+    intro: "Solo dos pies, y son distintos: el verso mezcla dos tipos.",
+    names: ["dímetro yámbico-anapéstico"],
+    notes: ["Un yambo (<i>o ROSE</i>) seguido de un anapesto (<i>thou art SICK</i>). Cinco sílabas, dos pulsos."] },
+  free: { title: "Verso libre",
+    intro: "El verso libre no tiene pie regular ni un número fijo de pies. Los pulsos siguen ahí, pero caen donde el sentido y la respiración los colocan. Compáralo con los versos de Blake de arriba.",
+    names: ["verso libre"],
+    notes: ["Unos cinco pulsos principales, sin un patrón que se repita: los intervalos entre ellos son desiguales y ningún nombre de pie sirve. Distintos lectores pueden marcar los pulsos de forma algo distinta."] }
+};
+const L10N = {
+  pt: { feet: PT_FEET, counts: PT_COUNTS, poems: PT_POEMS },
+  es: { feet: ES_FEET, counts: ES_COUNTS, poems: ES_POEMS }
+};
+if (L10N[LANG]) {
+  const L = L10N[LANG];
+  Object.entries(L.feet).forEach(([k, v]) => Object.assign(FEET[k], v));
+  Object.assign(COUNTS, L.counts);
   POEMS.forEach(p => {
-    const o = PT_POEMS[p.id];
+    const o = L.poems[p.id];
     p.title = o.title; p.intro = o.intro;
     p.verses.forEach((v, i) => { v.name = o.names[i]; v.note = o.notes[i]; });
   });
@@ -293,6 +355,9 @@ document.addEventListener("focusout", hideTip);
 document.addEventListener("scroll", hideTip, { passive: true });
 
 let actx = null;
+let speed = 1;
+const tempoEl = document.getElementById("tempo");
+if (tempoEl) tempoEl.addEventListener("input", () => { speed = Number(tempoEl.value); });
 const PARTIALS = [[1, 1], [2, 0.5], [3, 0.28], [4, 0.14], [5, 0.07], [6, 0.03]];
 const MODES = {
   major: [0, 2, 4, 5, 7, 9, 11],
@@ -304,7 +369,7 @@ const MODES = {
 const SCALES = {
   hex: { tonic: 146.83, mode: "dorian" },
   pent: { tonic: 196.0, mode: "major" },
-  tet: { tonic: 164.81, mode: "phrygian", heart: true, footMs: 820, accel: 0.93 },
+  tet: { tonic: 164.81, mode: "phrygian", heart: true, footMs: 1300, accel: 0.93 },
   tri: { tonic: 174.61, mode: "major" },
   dim: { tonic: 110.0, mode: "minor" },
   free: { tonic: 146.83, mode: "mixolydian" },
@@ -316,15 +381,15 @@ function degreeFreq(scale, degree, octave) {
   return scale.tonic * Math.pow(2, semis / 12);
 }
 function noteFor(scale, strong) {
-  return strong ? degreeFreq(scale, 0, 0) : degreeFreq(scale, 2, 1);
+  return strong ? degreeFreq(scale, 0, 0) : degreeFreq(scale, 2, -1);
 }
 function ensureAudio() {
   actx = actx || new (window.AudioContext || window.webkitAudioContext)();
   if (actx.state === "suspended") actx.resume();
 }
-function piano(when, strong, freq) {
+function piano(when, strong, freq, hold = 1) {
   const peak = strong ? 0.4 : 0.13;
-  const ring = strong ? 1.9 : 1.0;
+  const ring = (strong ? 1.9 : 1.0) * hold;
   const master = actx.createGain();
   const tone = actx.createBiquadFilter();
   tone.type = "lowpass";
@@ -364,27 +429,36 @@ function thump(when, strong) {
   o.start(when);
   o.stop(when + len + 0.05);
 }
-function schedule(items, scale, footMs = 620) {
+function punctPause(text) {
+  if (!text) return 0;
+  if (/[.!?;:]["')\]]*$/.test(text)) return 0.6 / speed;
+  if (/[,—–]["')\]]*$/.test(text)) return 0.35 / speed;
+  return 0;
+}
+function schedule(items, scale, footMs = 1020) {
   ensureAudio();
   const t0 = actx.currentTime + 0.05;
-  const base = (scale.footMs || footMs) / 1000;
+  const base = (scale.footMs || footMs) / 1000 / speed;
   let t = 0;
   items.forEach(({ syls, els }, fi) => {
     const fd = scale.heart ? base * Math.pow(scale.accel, fi) : base;
     const n = Math.max(syls.length, 2);
+    let extra = 0;
     syls.forEach((s, i) => {
-      const at = t + (scale.heart ? (i === 0 ? 0 : 0.3 * fd + 0.08 * (i - 1)) : fd * (i / n));
-      const d = scale.heart ? 0.25 : fd / n;
+      const at = t + extra + (scale.heart ? (i === 0 ? 0 : 0.3 * fd + 0.08 * (i - 1)) : fd * (i / n));
+      const last = fi === items.length - 1 && i === syls.length - 1;
+      const d = (scale.heart ? 0.25 : fd / n) * (last ? 1.6 : 1);
       const freq = noteFor(scale, s.strong);
       if (scale.heart) {
         thump(t0 + at, s.strong);
-        piano(t0 + at, s.strong, s.strong ? freq : freq * 0.5);
+        piano(t0 + at, s.strong, freq, last ? 1.6 : 1);
       } else {
-        piano(t0 + at, s.strong, freq);
+        piano(t0 + at, s.strong, freq, last ? 1.6 : 1);
       }
       flash(els[i], at, d);
+      if (!(fi === items.length - 1 && i === syls.length - 1)) extra += punctPause(s.text);
     });
-    t += fd;
+    t += fd + extra;
   });
 }
 function playVerse(node, feet) {
@@ -395,10 +469,11 @@ function playVerse(node, feet) {
     let t = 0;
     node._syl.forEach(e => {
       const strong = !!e.dataset.strong;
-      const d = strong ? 0.42 : 0.2;
-      piano(t0 + t, strong, noteFor(scale, strong));
+      const d = (strong ? 0.7 : 0.34) / speed;
+      const last = e === node._syl[node._syl.length - 1];
+      piano(t0 + t, strong, noteFor(scale, strong), last ? 1.6 : 1);
       flash(e, t, d);
-      t += d;
+      t += d + (e !== node._syl[node._syl.length - 1] ? punctPause(e.textContent.trim()) : 0);
     });
     return;
   }
@@ -472,7 +547,7 @@ function buildFeetCards() {
     b.onclick = () => {
       const items = [];
       for (let i = 0; i < 4; i++) items.push({ syls: F.sound.map(s => ({ strong: s === "DUM" })), els: F.sound.map(() => document.createElement("i")) });
-      schedule(items, SCALES.base, 560); b.classList.add("playing"); setTimeout(() => b.classList.remove("playing"), 560 * 4 + 100);
+      schedule(items, SCALES.base, 930); b.classList.add("playing"); setTimeout(() => b.classList.remove("playing"), 930 / speed * 4 + 100);
     };
     host.append(b);
   });
@@ -549,3 +624,11 @@ buildPoems();
 buildBuilder();
 buildCompare();
 initBackgrounds();
+
+function setNavHeight() {
+  const h = document.querySelector(".topnav");
+  if (h) document.documentElement.style.setProperty("--nav-h", h.offsetHeight + "px");
+}
+setNavHeight();
+addEventListener("resize", setNavHeight);
+addEventListener("load", setNavHeight);

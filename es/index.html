@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songs of Meter</title>
+<meta name="description" content="Aprende a oír el pulso: una guía interactiva de la métrica poética, sobre todo a través de Songs of Innocence and of Experience, de William Blake, con algunos poetas más para contraste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body data-base="../">
+
+<div id="bg" aria-hidden="true"><div class="bg-layer"></div><div class="bg-layer"></div></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header class="topnav">
+  <a class="brand" href="#top">Songs of Meter</a>
+  <nav>
+    <a href="#feet">Pies</a>
+    <a href="#measures">Medidas</a>
+    <a href="#rules">Lectura</a>
+    <a href="#exercises">Poemas</a>
+    <a href="#feeling">Emoción</a>
+    <a class="lang" href="../index.html" hreflang="en" lang="en">English</a>
+    <a class="lang" href="../pt/index.html" hreflang="pt-BR" lang="pt-BR">Português</a>
+  </nav>
+</header>
+
+<div class="toolbar" role="group" aria-label="Opciones de visualización">
+  <span class="tb-title">Mostrar:</span>
+  <label><input type="checkbox" data-toggle="show-feet"> Pies</label>
+  <label><input type="checkbox" data-toggle="show-marks"> Pulsos</label>
+  <label><input type="checkbox" data-toggle="show-names"> Nombres de los pies</label>
+  <label><input type="checkbox" data-toggle="show-verse"> Nombre del verso</label>
+  <label class="tempo">Velocidad <input type="range" id="tempo" min="0.5" max="1.5" step="0.05" value="1" aria-label="Velocidad de reproducción"></label>
+</div>
+
+<main>
+
+<section class="hero" id="top" data-bg="title">
+  <div class="panel hero-panel">
+    <p class="kicker">Una guía interactiva de la métrica poética</p>
+    <h1>Songs of Meter</h1>
+    <p class="lead">Aprende a oír el pulso, sobre todo con <em>Songs of Innocence and of Experience</em>, de William Blake, y con algunos poetas más para contrastar.</p>
+    <p>Los poemas de Blake son cortos y muy rítmicos, así que ayudan a aprender a escandir. Pasa el ratón por una palabra para ver dónde cae en el verso y pulsa <b>Escuchar</b> para oír el pulso.</p>
+    <a class="btn" href="#feet">Empezar</a>
+  </div>
+</section>
+
+<section id="feet" data-bg="front">
+  <div class="panel">
+    <h2>1. El pie</h2>
+    <p>Un <b>pie</b> es un pequeño grupo de sílabas construido en torno a un pulso fuerte. En la notación de abajo, <span class="s-demo">DUM</span> es la sílaba fuerte y <span class="w-demo">da</span> es una sílaba débil. La barra <span class="bar-demo">|</span> solo marca dónde termina un pie. No hagas pausa ahí al leer en voz alta; la barra es una anotación para los ojos.</p>
+    <div class="feet-cards" id="feetCards"></div>
+    <p class="small">Pulsa una tarjeta para oírla repetida cuatro veces.</p>
+  </div>
+</section>
+
+<section id="measures" data-bg="green">
+  <div class="panel">
+    <h2>2. La medida</h2>
+    <p>La <b>medida</b> de un verso es el número de pies que tiene. Cuenta los pulsos fuertes para descubrirla.</p>
+    <ul class="measure-list">
+      <li><b>Dímetro</b> <span>2 pies</span></li>
+      <li><b>Trímetro</b> <span>3 pies</span></li>
+      <li><b>Tetrámetro</b> <span>4 pies</span></li>
+      <li><b>Pentámetro</b> <span>5 pies</span></li>
+      <li><b>Hexámetro</b> <span>6 pies</span></li>
+    </ul>
+    <h3>El nombre completo de un verso</h3>
+    <p>El nombre completo une el <b>tipo de pie</b> con el <b>número de pies</b>: <i>yámbico</i> + <i>pentámetro</i> = <i>pentámetro yámbico</i>. Monta uno tú mismo:</p>
+    <div class="builder" id="builder">
+      <label>Pie
+        <select id="bFoot"></select>
+      </label>
+      <label>Pies por verso
+        <select id="bCount"></select>
+      </label>
+      <label class="check"><input type="checkbox" id="bCat"> Cataléctico</label>
+      <div class="b-out">
+        <div class="b-name" id="bName"></div>
+        <div class="b-pattern" id="bPattern"></div>
+        <div class="b-info" id="bInfo"></div>
+      </div>
+    </div>
+    <h3>Catalexis</h3>
+    <p>Un verso es <b>cataléctico</b> cuando el último pie está incompleto. La última sílaba débil simplemente no existe, y el verso se detiene en un pulso fuerte. Por eso <i>Tyger Tyger, burning bright</i> tiene siete sílabas, y no ocho.</p>
+  </div>
+</section>
+
+<section id="rules" data-bg="sweeper">
+  <div class="panel">
+    <h2>3. Cómo leer un verso</h2>
+    <ol class="rules">
+      <li><h4>Cuenta sonidos, no letras</h4><p>&ldquo;Isle&rdquo;, &ldquo;night&rdquo;, &ldquo;eyes&rdquo;, &ldquo;our&rdquo; y &ldquo;thine&rdquo; tienen una sílaba cada una. La <i>e</i> final suele ser muda.</p></li>
+      <li><h4>Un pie puede cortar una palabra</h4><p>En <i>AN | gel</i> la barra cae dentro de la palabra. Lee seguido, sin parar: la barra es solo una anotación.</p></li>
+      <li><h4>Una sílaba fuerte por pie</h4><p>En un verso yámbico, la barra viene justo después de la sílaba fuerte: <i>da-DUM | da-DUM</i>.</p></li>
+      <li><h4>Las palabras de contenido tienden a ser fuertes</h4><p>Sustantivos, verbos y adjetivos suelen recibir el pulso. Las palabras funcionales, como <i>the</i>, <i>of</i>, <i>our</i> y <i>thine</i>, tienden a quedar débiles.</p></li>
+      <li><h4>El diccionario resuelve las palabras largas</h4><p>En las palabras de dos o más sílabas el acento es fijo, y el diccionario lo marca con <b>ˈ</b> antes de la sílaba fuerte: <i>ˈan·gel</i>, <i>ˈwest·ern</i>. En las palabras de una sílaba, decide la frase.</p></li>
+      <li><h4>Ritmo y emoción van juntos</h4><p>El mismo pulso trocaico asusta en <i>The Tyger</i> y calma en <i>The Lamb</i>. La diferencia está en las palabras y en los sonidos, como muestra la última sección.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="exercises" class="exercise-head" data-bg="spring">
+  <div class="panel">
+    <h2>4. Los poemas</h2>
+    <p>Todos los versos de abajo ya vienen escandidos. Lee, pulsa <b>Escuchar</b> y, cuando te sientas listo, pulsa <b>Probar</b>. La respuesta desaparece: toca las sílabas fuertes, elige el pie y la medida, y comprueba.</p>
+    <p class="small">Orden: hexámetro, pentámetro, tetrámetro, trímetro, dímetro. Después, verso libre.</p>
+  </div>
+</section>
+
+<div id="poems"></div>
+
+<section id="feeling" data-bg="lamb">
+  <div class="panel">
+    <h2>5. Ritmo y emoción</h2>
+    <p>Pon <i>The Tyger</i> junto a <i>The Lamb</i>. Los dos son trocaicos: <b>DUM-da</b> una y otra vez. Aun así, un verso suena como una amenaza y el otro como una nana.</p>
+    <div class="compare" id="compare"></div>
+    <p>El pulso es idéntico, así que la diferencia viene de lo que cae sobre él. El Tyger pone palabras duras y cortas en los pulsos fuertes (<i>TY</i>, <i>BURN</i>, <i>BRIGHT</i>, <i>HAND</i>), mientras que el Lamb se apoya en sonidos suaves (<i>LIT</i>, <i>LAMB</i>, <i>MADE</i>). La métrica da el pulso, y las palabras deciden si suena como amenaza o como nana.</p>
+  </div>
+</section>
+
+<section id="credits" data-bg="title">
+  <div class="panel small-panel">
+    <h2>Créditos</h2>
+    <p><b>Imágenes.</b> Grabados de William Blake, <i>Songs of Innocence and of Experience</i>, copia Z (1826), Biblioteca del Congreso de EE. UU., digitalizados por el <a href="https://www.blakearchive.org/" target="_blank" rel="noopener">William Blake Archive</a> y publicados en <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>. Dominio público.</p>
+    <p><b>Textos.</b> William Blake (1757 a 1827), Henry Wadsworth Longfellow (<i>Evangeline</i>) y Walt Whitman (<i>Leaves of Grass</i>). Todos en dominio público. Las explicaciones son originales.</p>
+    <p><b>Para leer más.</b> <a href="https://www.webexhibits.org/poetry/home_reading.html" target="_blank" rel="noopener">Reading Poetry</a>, parte de <i>Poetry through the Ages</i>, en WebExhibits (en inglés).</p>
+  </div>
+</section>
+
+</main>
+
+<div id="tip" role="tooltip" hidden></div>
+<script src="../app.js"></script>
+</body>
+</html>
