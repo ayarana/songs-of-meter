@@ -13,6 +13,10 @@
   --serif: "IM Fell English", "Palatino Linotype", Georgia, serif;
   --sc: "IM Fell English SC", var(--serif);
 }
+html[lang="ja"] {
+  --serif: "IM Fell English", "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --sc: "IM Fell English SC", "Zen Antique", "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
 body {

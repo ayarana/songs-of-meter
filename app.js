@@ -369,7 +369,7 @@ const MODES = {
 const SCALES = {
   hex: { tonic: 146.83, mode: "dorian" },
   pent: { tonic: 196.0, mode: "major" },
-  tet: { tonic: 164.81, mode: "phrygian", heart: true, footMs: 1300, accel: 0.93 },
+  tet: { tonic: 164.81, mode: "phrygian", heart: true, footMs: 700, accel: 0.95 },
   tri: { tonic: 174.61, mode: "major" },
   dim: { tonic: 110.0, mode: "minor" },
   free: { tonic: 146.83, mode: "mixolydian" },
